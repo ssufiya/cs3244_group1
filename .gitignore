@@ -10,6 +10,8 @@ data/**
 # Fitted estimators and cached feature matrices (modelling/).
 models/
 .cache/
+*.joblib
+*.pkl
 
 # Run logs
 results/**/_*.log
