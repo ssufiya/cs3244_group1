@@ -16,6 +16,7 @@ xgboost>=3.4
 interpret>=0.7.8       
 torch>=2.11            
 tokenizers>=0.23      
+optuna>=5.0.0
 
 # Running the notebooks
 nbformat>=5.11
