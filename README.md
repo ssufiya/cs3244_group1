@@ -50,9 +50,9 @@ python pipeline/00_download_datasets.py    # ~278 MB, no Kaggle token needed
 
 3. Run these notebooks in pipeline/notebooks in order.
 
-- `01_clean_primary.ipynb`  - cleaned main reddit sarcasm data , saved clean data in data/processed
-- `02_clean_supplementary.ipynb` - cleaned supplementary data, saved cleaned data in data/processed
-- `03_eda.py.ipynb` - exploratory analysis of data with figures 
+- `01_clean_primary_combined.ipynb`  - cleaned main reddit sarcasm data , saved clean data in data/processed
+- `02_clean_supplementary_pipeline.ipynb` - cleaned supplementary data, saved cleaned data in data/processed
+- `03_eda.ipynb` - exploratory analysis of data with figures 
 - `04_build_splits.ipynb` - split data into test train validation, saved split data in data/splits
 - `05_verify_splits.ipynb` - verify if split data is usable for modelling 
 
