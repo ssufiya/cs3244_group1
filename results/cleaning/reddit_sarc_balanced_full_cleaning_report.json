@@ -3,7 +3,7 @@
   "rows_in": 1010826,
   "rows_out": 913769,
   "retained_pct": 90.4,
-  "elapsed_sec": 179.6,
+  "elapsed_sec": 129.1,
   "steps": [
     {
       "step": 1,
@@ -71,7 +71,7 @@
     }
   ],
   "stats": {
-    "source_file": "D:\\CS3244ProjectWork\\data\\raw\\primary\\reddit_sarc\\train-balanced-sarcasm.csv",
+    "source_file": "/Users/sufiya/Desktop/cs3244_group1/data/raw/primary/reddit_sarc/train-balanced-sarcasm.csv",
     "rows_in_source_file": 1010826,
     "sampled": false,
     "leak_slash_s_in_comment": 16,

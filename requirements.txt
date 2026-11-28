@@ -1,12 +1,28 @@
-# CS3244 Group 1 — sarcasm detection: data acquisition, cleaning, EDA, splits
+# Data pipeline
 pandas>=2.2
 numpy>=1.26
-pyarrow>=15.0          # parquet
-requests>=2.31         # dataset downloads (00)
-matplotlib>=3.8        # EDA figures (03)
+pyarrow>=15.0
+requests>=2.31
+matplotlib>=3.8
 seaborn>=0.13
-scikit-learn>=1.4      # splits + leakage audit + reference floor (04, 05)
-langdetect>=1.0.9      # optional: adjudicates the ambiguous language band (01, 02)
+langdetect>=1.0.9      
 
-# Only needed by Dataset/scripts/scrapers/ (not required for the pipeline above)
-# praw>=7.7            # Reddit API — scrape_reddit_sarcasm.py
+# Modelling and experiments
+scipy>=1.18
+scikit-learn>=1.9
+joblib>=1.6
+lightgbm>=4.7
+xgboost>=3.4
+interpret>=0.7.8       
+torch>=2.11            
+tokenizers>=0.23      
+
+# Running the notebooks
+nbformat>=5.11
+nbclient>=0.11
+ipykernel>=7.4
+
+# Pretrained reference only 
+# transformers>=5.19
+# Scrapers (provided, not run)
+# praw>=7.7

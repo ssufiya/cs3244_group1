@@ -3,7 +3,7 @@
   "rows_in": 6200,
   "rows_out": 6144,
   "retained_pct": 99.1,
-  "elapsed_sec": 8.7,
+  "elapsed_sec": 3.3,
   "steps": [
     {
       "step": 1,
