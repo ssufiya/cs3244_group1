@@ -28,6 +28,7 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+.Rhistory
 
 # Executed notebook copies (outputs embedded; regenerate by running the notebook)
 **/_executed_*.ipynb
