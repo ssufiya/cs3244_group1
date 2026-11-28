@@ -113,6 +113,8 @@ The full leaderboard is in `results/ensemble/leaderboard_all_models.csv`.
 
 - Khodak, Saunshi & Vodrahalli (2018). *A Large Self-Annotated Corpus for Sarcasm.* LREC.
 - Misra & Arora (2023). *Sarcasm Detection using News Headline Dataset.* AI Open.
+- Hutto & Gilbert (2014). *VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text.* ICWSM.
+- Mohammad & Turney (2013). *Crowdsourcing a Word–Emotion Association Lexicon.* Computational Intelligence.
 - Van Hee, Lefever & Hoste (2018). *SemEval-2018 Task 3: Irony Detection in English Tweets.*
 - Ghosh, Vajpayee & Muresan (2020). *A Report on the 2020 Sarcasm Detection Shared Task.* FigLang @ ACL.
 - Monroe, Colaresi & Quinn (2008). *Fightin' Words.* Political Analysis.
