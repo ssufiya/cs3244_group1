@@ -104,7 +104,7 @@ All numbers are ROC-AUC on the `sarc_random` test split.
 | LightGBM baseline | 0.8074 |
 | Interpretable EBM (fully additive) | 0.8229 |
 | Best compliant single model (LightGBM + char n-gram LR score + cues + contrast) | 0.8296 |
-| **Compliant stacking of 24 models (our submission)** | **0.8420** |
+| **Compliant stacking of 24 models (our final model)** | **0.8420** |
 | RoBERTa, reply + parent (pretrained, reference only, not submitted) | 0.8809 |
 
 The full leaderboard is in `results/ensemble/leaderboard_all_models.csv`.
