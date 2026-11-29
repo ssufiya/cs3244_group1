@@ -1,6 +1,6 @@
 # Sarcasm detection: baselines, improvements, ensembles and controls — summary report
 
-CS3244 Group 1. This is the one-document summary of the whole project. Each section points to the step notebook that recomputes its numbers (`notebooks/0X_*.ipynb`) and the step document with more detail (`docs/steps/0X_*.md`).
+CS3244 Group 1. This is the one-document summary of the whole project. Each section points to the step notebook that recomputes its numbers (`notebooks/0X_*.ipynb`).
 
 Environment for all experiments: Python 3.12 conda environment, PyTorch 2.11 + CUDA 12.8, one RTX 5070 Ti Laptop GPU (12 GB), 24-core CPU.
 
@@ -23,7 +23,7 @@ Environment for all experiments: Python 3.12 conda environment, PyTorch 2.11 + C
 
 - Task: classify whether a Reddit reply is sarcastic; the parent comment it replies to may be used as context.
 - Primary data: SARC, balanced Kaggle release, cleaned from 1,010,826 to 913,769 rows (`docs/cleaning_report.md`). Shared split `sarc_random`: 639,638 train / 137,066 validation / 137,065 test.
-- Stress split `sarc_subreddit` (639,838 / 135,123 / 135,534): train and test come from **disjoint subreddits**, to check that models do not just memorise communities.
+- Stress split `sarc_subreddit` (639,838 / 135,123 / 135,534): train and test come from disjoint subreddits, to check that models do not just memorise communities.
 - Transfer sets, scored by `sarc_random` models with no target-side fitting: figlang_reddit (1,756), figlang_twitter (1,715), tweeteval_irony (780), news_headlines (4,257, The Onion-style headlines).
 - Protocol: all hyper-parameters, early stopping, thresholds and ensemble weights are chosen on **validation only**; test is scored once. `sarc_subreddit` models are refitted on their own training set with settings frozen from `sarc_random`.
 - Metrics: ROC-AUC (headline, threshold-free); precision / recall / F1 at 0.5; and the proposal's "precision-first" operating point: the validation threshold that keeps precision ≥ 0.75, frozen and applied to test, reporting test recall.
@@ -31,14 +31,14 @@ Environment for all experiments: Python 3.12 conda environment, PyTorch 2.11 + C
 
 EDA highlights (`docs/eda_report.md`): no label leakage; 2.9% of texts appear under both labels; length is not a shortcut (median 9 words in both classes); exclamation marks (2.8×) and interjections (2.0×) are the only strong surface markers; sarcastic vocabulary is mock agreement (*yeah, because, obviously, totally*); subreddit predicts the `/s` convention rather than sarcasm.
 
-### 1.1 Course compliance (important)
+### 1.1 Models 
 
-The course does not allow pretrained models, so models are split into two groups:
+Models are split into two groups:
 
 | Group | Contains | Use |
 |---|---|---|
-| **Compliant** | all bag-of-words / character n-gram models, tree models, EBM, networks trained from scratch | our submitted results |
-| **Pretrained reference** | RoBERTa (fine-tuned); MiniLM sentence embeddings (frozen) | upper-bound reference only, to price "what pretraining is worth" |
+| **Baseline** | all bag-of-words / character n-gram models, tree models, EBM, networks trained from scratch | our submitted results |
+| **Pretrained reference** | RoBERTa (fine-tuned); MiniLM sentence embeddings (frozen) | A reference upper bound only, showing how much pretraining adds |
 
 The sentiment scores inside the cue and contrast features come from VADER, a hand-written lexicon with rules rather than a trained model. It is generally not considered a pretrained model, but this should be confirmed with the course; if not allowed, it can be replaced with a lexicon learned from the training set. Those two feature groups together contribute only about +0.007.
 
@@ -57,7 +57,6 @@ The sentiment scores inside the cue and contrast features come from VADER, a han
 | Histogram gradient boosting / random forest / decision tree | 0.7759 / 0.7603 / 0.6894 | | tree-based notebook |
 | EBM (200k sample, 340 features incl. subreddit encoding) | 0.7620 | — | glass-box model |
 
-Detailed reports: `docs/nb_logreg_report.md`, `docs/gbdt_report.md`, `docs/glassbox_report_en.md`.
 
 ---
 
@@ -82,12 +81,12 @@ All LightGBM variants reuse the baseline's frozen hyper-parameters and early-sto
 
 Key points:
 
-- **Linguistic cues (Q2)** give the same gain on both splits (+0.0045), so they are cross-community sarcasm markers rather than topic signals. Each single cue has a univariate AUC of only 0.50–0.58; the strongest is the "sarcastic opener" (*yeah / sure / oh / wow…*, 0.578).
-- **Reply/parent contrast (Q1)**: +0.003, slightly better than parent bag-of-words (+0.0017), but hand-made sentiment contrast cannot capture real semantic conflict.
-- **Character n-grams** are one of the cheapest and strongest changes. A single LR beats every original baseline: elongated words, punctuation combinations and casing are important form cues that a 20k-word bag of words throws away.
-- **LSA (negative result)**: 128-dimensional LSA product features take 35% of split gain yet lower test AUC — the trees overfit dense low-information dimensions. Adding "semantic" features does not help by itself; representation quality is what matters.
-- **Linear score as a tree feature**: the largest compliant single change (+0.019). LightGBM handles non-linear surface cues, the LR covers the long tail of 800k n-grams. The training-set score is out-of-fold with GroupKFold by parent, so sibling replies under the same parent cannot leak.
-- **MiniLM (pretrained, not compliant)**: +0.011; compared with LSA it shows how much better pretrained semantics are than an in-corpus SVD.
+- Linguistic cues give the same gain on both splits (+0.0045), so they are cross-community sarcasm markers rather than topic signals. Each single cue has a univariate AUC of only 0.50–0.58; the strongest is the "sarcastic opener" (*yeah / sure / oh / wow…*, 0.578).
+- Reply/parent contrast measures how much the reply's sentiment differs from the parent comment's (idea that sarcasm often flips tone):  +0.003, a little better than parent bag-of-words (+0.0017), but a hand-made sentiment gap cannot capture real semantic conflict.
+- Character n-grams are one of the cheapest and strongest changes. A single LR beats every original baseline: elongated words, punctuation combinations and casing are important form cues that a 20k-word bag of words throws away.
+- LSA (negative result): 128-dimensional LSA product features take 35% of split gain yet lower test AUC — the trees overfit dense low-information dimensions. Adding "semantic" features does not help by itself; representation quality is what matters.
+- Linear score as a tree feature: the largest compliant single change (+0.019). LightGBM handles non-linear surface cues, the LR covers the long tail of 800k n-grams. The training-set score is out-of-fold with GroupKFold by parent, so sibling replies under the same parent cannot leak.
+- MiniLM (pretrained, not compliant): +0.011; compared with LSA it shows how much better pretrained semantics are than an in-corpus SVD.
 
 ---
 
@@ -101,12 +100,12 @@ Key points:
 ### 4.2 Model
 
 - 12-layer Transformer encoder (hidden size 768, 12 heads, ~125M parameters); in every layer each token attends to every other token.
-- **This is why the parent helps**: with pair input, words in the reply attend directly to words in the parent. If the reply says *Great job* and the parent describes something bad, the model sees "positive wording" and "negative situation" in one representation. Bag-of-words models turn reply and parent into separate count vectors and cannot compare them word by word.
+- This is why the parent helps: with pair input, words in the reply attend directly to words in the parent. If the reply says *Great job* and the parent describes something bad, the model sees "positive wording" and "negative situation" in one representation. Bag-of-words models turn reply and parent into separate count vectors and cannot compare them word by word.
 - Classification head: the final `<s>` vector → dense + tanh → linear to 2 classes.
 
 ### 4.3 Pretraining and fine-tuning
 
-- **Pretraining (not ours, and the reason it is not compliant)**: RoBERTa-base was pretrained with masked language modelling on ~160 GB of English text, including OpenWebText (pages linked from upvoted Reddit posts) and CC-News.
+- **Pretraining**: RoBERTa-base was pretrained with masked language modelling on ~160 GB of English text, including OpenWebText (pages linked from upvoted Reddit posts) and CC-News.
 - **Fine-tuning (ours)**: all parameters, cross-entropy, AdamW (lr 2e-5, weight decay 0.01), 6% linear warm-up then linear decay, batch 64 (4 accumulated micro-batches), bf16, gradient clipping 1.0.
 
 ### 4.4 Training to convergence
@@ -320,18 +319,9 @@ ESIM is a BiLSTM and RoBERTa a Transformer. Ablation A7 trained a same-size Tran
 5. **Transfer**: on Twitter-style data `scratch_pair` is among the best compliant models (TweetEval 0.648 vs 0.54–0.62 for other compliant models), see section 9.
 
 ---
-
-## 8. Research questions
-
-| Question | Evidence | Conclusion |
-|---|---|---|
-| Q1 Is context necessary? | RoBERTa + parent +0.0119; hand-made contrast +0.003; parent bag-of-words ≈ 0; LSA −0.006; from-scratch ESIM + parent +0.0063 | **Context helps**, but only with models that compare reply and parent semantics token by token; the gain grows with that ability (hand-made +0.003 < from-scratch ESIM +0.006 < RoBERTa +0.012) |
-| Q2 Do linguistic cues help? | explicit cues +0.0045 (same on both splits); character n-grams +0.011 | Yes, robustly; character-level form cues are more complete than hand-written rules |
-| Q3 Is subreddit needed? | every improvement gains the same on sarc_subreddit as on sarc_random; removing the only subreddit member from stacking costs 0.0008 | No; nearly all gains are available without subreddit |
-
 ---
 
-## 9. Cross-platform transfer (models trained on sarc_random, test AUC)
+## 8. Cross-platform transfer (models trained on sarc_random, test AUC)
 
 | Model | Compliant | figlang_reddit | figlang_twitter | tweeteval_irony | news_headlines |
 |---|:---:|---:|---:|---:|---:|
@@ -352,7 +342,7 @@ News headlines (The Onion-style sarcasm) sit around 0.5 for every method: headli
 
 ---
 
-## 10. Limitations
+## 9. Limitations
 
 1. Seeds: three seeds for the seeded compliant models move test AUC by at most 0.0007, and the stack is 0.8417 ± 0.0003 (step 10). RoBERTa has two seeds with nearly identical results.
 2. Author overlap: 84% of test authors appear in training, but A9 shows that no model loses AUC on the unseen-author rows.
@@ -363,9 +353,8 @@ News headlines (The Onion-style sarcasm) sit around 0.5 for every method: headli
 
 ---
 
-## 11. Ablations (step 9)
+## 10. Ablations (step 9)
 
-**Done** (details in `docs/steps/09_ablations.md`):
 
 | ID | Result |
 |---|---|
@@ -400,7 +389,7 @@ Suggested order: (1) A4, A5, A9, A2 — cheap, same day, A9 matters most for cre
 
 ---
 
-## 11b. Final checks (step 10)
+## 10b. Final checks (step 10)
 
 | Check | Result |
 |---|---|
@@ -411,12 +400,11 @@ Suggested order: (1) A4, A5, A9, A2 — cheap, same day, A9 matters most for cre
 | Endings on other datasets | Reddit sets show the pattern, TweetEval does not, FigLang Twitter reverses it |
 | Team ensemble notebook | same four members with AUC on scores: soft vote 0.8137, LR stack 0.8142 (+0.0068); the notebook's 0.71–0.74 is AUC on 0/1 labels |
 
-## 12. Where things are
+## 11. Where things are
 
 | Path | Contents |
 |---|---|
 | `notebooks/01–10_*.ipynb` | step-by-step notebooks that recompute every number here from saved predictions |
-| `docs/steps/01–10_*.md` | one document per step |
 | `pipeline/` | data download, cleaning, EDA, splits (step 1) |
 | `modelling/` | team baselines (step 2) |
 | `experiments/` | training code for steps 3–7 (`common.py`, `features_extra.py`, `lgbm_runner.py`, numbered folders 00–12) and their small result files |

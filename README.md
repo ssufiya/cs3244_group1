@@ -13,24 +13,24 @@ pipeline/       data download script (00) and preprocessing notebooks (pipeline/
 modelling/      team baselines: NB/LR, SVM/SGD, GBDT, trees, EBM, ensembles
 experiments/    training code for feature engineering, EBM, from-scratch NNs, ensembles, ablations
 notebooks/      step-by-step notebooks 01-10 (read these)
-docs/           SUMMARY.md, step write-ups (docs/steps/), data docs
+docs/           SUMMARY.md, data and EDA docs
 figures/        figures produced by the notebooks
 results/        small machine-readable result files
 data/           manifest, catalogue, CSV previews (bulk data is git-ignored)
 ```
 
-| Step | Notebook | Write-up |
-|---|---|---|
-| 1 Data, cleaning, splits, EDA | `notebooks/01_data_and_eda.ipynb` | `docs/steps/01_data_and_eda.md` |
-| 2 Team baselines | `notebooks/02_baseline_models.ipynb` | `docs/steps/02_baseline_models.md` |
-| 3 Feature engineering | `notebooks/03_feature_engineering.ipynb` | `docs/steps/03_feature_engineering.md` |
-| 4 Interpretable EBM | `notebooks/04_interpretable_ebm.ipynb` | `docs/steps/04_interpretable_ebm.md` |
-| 5 From-scratch neural networks | `notebooks/05_scratch_neural_networks.ipynb` | `docs/steps/05_scratch_neural_networks.md` |
-| 6 Pretrained reference (not submitted) | `notebooks/06_pretrained_reference.ipynb` | `docs/steps/06_pretrained_reference.md` |
-| 7 Ensembles | `notebooks/07_ensembles.ipynb` | `docs/steps/07_ensembles.md` |
-| 8 Model comparison | `notebooks/08_model_comparison.ipynb` | `docs/steps/08_model_comparison.md` |
-| 9 Ablations | `notebooks/09_ablations.ipynb` | `docs/steps/09_ablations.md` |
-| 10 Final checks | `notebooks/10_final_checks.ipynb` | `docs/steps/10_final_checks.md` |
+| Step | Notebook | 
+|---|---|
+| 1 Data, cleaning, splits, EDA | `notebooks/01_data_and_eda.ipynb` |
+| 2 Team baselines | `notebooks/02_baseline_models.ipynb` |
+| 3 Feature engineering | `notebooks/03_feature_engineering.ipynb` |
+| 4 Interpretable EBM | `notebooks/04_interpretable_ebm.ipynb` |
+| 5 From-scratch neural networks | `notebooks/05_scratch_neural_networks.ipynb` |
+| 6 Pretrained reference (not submitted) | `notebooks/06_pretrained_reference.ipynb` |
+| 7 Ensembles | `notebooks/07_ensembles.ipynb` |
+| 8 Model comparison | `notebooks/08_model_comparison.ipynb` |
+| 9 Ablations | `notebooks/09_ablations.ipynb` |
+| 10 Final checks | `notebooks/10_final_checks.ipynb` |
 
 ---
 
@@ -56,8 +56,7 @@ python pipeline/00_download_datasets.py    # ~278 MB, no Kaggle token needed
 - `04_build_splits.ipynb` - split data into test train validation, saved split data in data/splits
 - `05_verify_splits.ipynb` - verify if split data is usable for modelling 
 
-Then follow the step-by-step notebooks in `notebooks/` (table above). They recompute every number from saved predictions; the training code for steps 3–9 is in `experiments/` (see `experiments/README.md`). The team baseline
-notebooks are in `modelling/`.
+Then follow the step-by-step notebooks in `notebooks/` (table above). They recompute every number from saved predictions; the training code for steps 3–9 is in `experiments/` (see `experiments/README.md`). The team baseline notebooks are in `modelling/`.
 
 ---
 
@@ -74,8 +73,7 @@ notebooks are in `modelling/`.
 | `figlang_twitter` | 4,028 | 711 | 1,715 | Multi-turn context ablation |
 
 The primary corpus is SARC (Khodak et al., 2018), cleaned from 1,010,826 to
-913,769 rows. Details: [`docs/datasets.md`](docs/datasets.md),
-[`docs/data_dictionary.md`](docs/data_dictionary.md), [`docs/split_card.md`](docs/split_card.md).
+913,769 rows. 
 
 ---
 
